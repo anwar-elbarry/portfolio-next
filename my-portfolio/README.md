@@ -2,7 +2,47 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+### Windows Users: PowerShell Execution Policy Issue
+
+If you encounter an error like "npm.ps1 cannot be loaded because running scripts is disabled on this system" when running `npm install` or other npm commands in PowerShell, you have several options:
+
+**Option 1: Use Command Prompt (Recommended for most users)**
+- Open Command Prompt (cmd.exe) instead of PowerShell
+- Navigate to your project directory
+- Run your npm commands normally
+
+**Option 2: Use PowerShell with Bypass (No permanent changes)**
+```powershell
+# Run this command instead of just 'npm install'
+powershell -ExecutionPolicy Bypass -Command "npm install"
+```
+
+**Option 3: Change Execution Policy for Current User (Requires careful consideration)**
+```powershell
+# Run PowerShell as Administrator and execute:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+**Option 4: Use Alternative Package Managers**
+```bash
+# Using yarn
+yarn install
+
+# Using pnpm
+pnpm install
+```
+
+For more information about PowerShell execution policies, see [Microsoft's documentation](https://go.microsoft.com/fwlink/?LinkID=135170).
+
+### Running the Development Server
+
+After installing dependencies, run the development server:
 
 ```bash
 npm run dev
